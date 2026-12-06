@@ -1,4 +1,34 @@
-export default {
+export interface CVLink {
+  text: string;
+  href: string;
+}
+
+export type CVBulletPart = string | CVLink;
+export type CVBullet = CVBulletPart | CVBulletPart[];
+
+export interface CVExperienceEntry {
+  company: string;
+  role: string;
+  period: string;
+  logo?: string;
+  url?: string;
+  location?: string;
+  bullets: CVBullet[];
+}
+
+export interface CVEducationEntry {
+  degree: string;
+  institution: string;
+  logo?: string;
+}
+
+export interface CVData {
+  technicalExperience: CVExperienceEntry[];
+  otherExperience: CVExperienceEntry[];
+  education: CVEducationEntry[];
+}
+
+const cv: CVData = {
   technicalExperience: [
     {
       company: 'Meta',
@@ -7,10 +37,28 @@ export default {
       logo: '/files/logos/meta_logo.png',
       url: 'https://www.meta.com',
       bullets: [
-        'Co-author and core contributor to <a href="https://github.com/facebookresearch/mosaic">facebookresearch/mosaic</a>, an open-source <a href="https://docs.pytorch.org/tutorials/beginner/mosaic_memory_profiling_tutorial.html">PyTorch memory profiling and analysis</a> tool enabling visualization and optimization of memory usage in deep learning workflows.',
+        [
+          'Co-author and core contributor to ',
+          { text: 'facebookresearch/mosaic', href: 'https://github.com/facebookresearch/mosaic' },
+          ', an open-source ',
+          { text: 'PyTorch memory profiling and analysis', href: 'https://docs.pytorch.org/tutorials/beginner/mosaic_memory_profiling_tutorial.html' },
+          ' tool enabling visualization and optimization of memory usage in deep learning workflows.',
+        ],
         'Led training latency optimizations across 6 production models that saved over $15M in power costs in 2025',
-        'Responsible for implementing and testing training optimization techniques which led to 5:1 sparse feature embedding table compression ratio and 75% <a href="https://github.com/pytorch/pytorch/commit/7b2af25f80071440538d8bf4de1804bb1f4914b5">activation memory cost reduction</a> for the Meta <a href="https://www.facebook.com/business/news/ai-innovation-in-metas-ads-ranking-driving-advertiser-performance">GEM</a> model (which increased ad conversions by up to 5% in 2024)',
-        'Led the research effort to determine how to generate synthetic, differentially private user data. Experimenting with both <a href="https://arxiv.org/pdf/2201.12677">marginal algorithms</a> and <a href="https://proceedings.neurips.cc/paper_files/paper/2019/file/254ed7d2de3b23ab10936522dd547b78-Paper.pdf">CTGAN models</a>, unblocked measurement of estimated 4.03% incremental revenue (Python)',
+        [
+          'Responsible for implementing and testing training optimization techniques which led to 5:1 sparse feature embedding table compression ratio and 75% ',
+          { text: 'activation memory cost reduction', href: 'https://github.com/pytorch/pytorch/commit/7b2af25f80071440538d8bf4de1804bb1f4914b5' },
+          ' for the Meta ',
+          { text: 'GEM', href: 'https://www.facebook.com/business/news/ai-innovation-in-metas-ads-ranking-driving-advertiser-performance' },
+          ' model (which increased ad conversions by up to 5% in 2024)',
+        ],
+        [
+          'Led the research effort to determine how to generate synthetic, differentially private user data. Experimenting with both ',
+          { text: 'marginal algorithms', href: 'https://arxiv.org/pdf/2201.12677' },
+          ' and ',
+          { text: 'CTGAN models', href: 'https://proceedings.neurips.cc/paper_files/paper/2019/file/254ed7d2de3b23ab10936522dd547b78-Paper.pdf' },
+          ', unblocked measurement of estimated 4.03% incremental revenue (Python)',
+        ],
         'Developed a new metric for Ads ML model evaluation which provides probability of conversion based on ML models trained on opt in data. The metric is now used to compensate for the signal loss caused by Apple Tracking Transparency. Accounts for 15 percent of all ads traffic in the experiment environment.',
       ],
     },
@@ -21,7 +69,11 @@ export default {
       logo: '/files/logos/aws_logo.png',
       url: 'https://aws.amazon.com/',
       bullets: [
-        'Developed/released high growth product <a href="https://aws.amazon.com/about-aws/whats-new/2020/11/announcing-amazon-mq-rabbitmq/">Amazon MQ for RabbitMQ</a>. Averaging 5-8% usage increase per week since release',
+        [
+          'Developed/released high growth product ',
+          { text: 'Amazon MQ for RabbitMQ', href: 'https://aws.amazon.com/about-aws/whats-new/2020/11/announcing-amazon-mq-rabbitmq/' },
+          '. Averaging 5-8% usage increase per week since release',
+        ],
         'Led the feature development for intelligent limits on Amazon MQ for RabbitMQ. Aids customers in avoiding going over compute capacity. Decreased rate of customer load issues by 78.5%',
         'Led the project for customer metric tracking and visualization, using the results of this project the team was able to make product level decisions such as adding additional instances sizes for customers',
       ],
@@ -134,3 +186,5 @@ export default {
     },
   ],
 };
+
+export default cv;

@@ -1,4 +1,6 @@
 ---
+import type { CVBullet, CVBulletPart } from '../data/cv';
+
 interface Props {
   company: string;
   role: string;
@@ -6,10 +8,14 @@ interface Props {
   logo?: string;
   url?: string;
   location?: string;
-  bullets: string[];
+  bullets: CVBullet[];
 }
 
 const { company, role, period, logo, url, location, bullets } = Astro.props;
+
+function isLink(part: CVBulletPart): part is { text: string; href: string } {
+  return typeof part !== 'string';
+}
 ---
 
 <div class="flex gap-4 mb-8">
@@ -37,7 +43,13 @@ const { company, role, period, logo, url, location, bullets } = Astro.props;
     <ul class="mt-2 space-y-1">
       {bullets.map(bullet => (
         <li class="text-gray-700 text-sm pl-4 relative before:content-['•'] before:absolute before:left-0 before:text-gray-400">
-          <Fragment set:html={bullet} />
+          {typeof bullet === 'string'
+            ? bullet
+            : bullet.map(part => (
+                isLink(part)
+                  ? <a href={part.href} target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">{part.text}</a>
+                  : part
+              ))}
         </li>
       ))}
     </ul>
