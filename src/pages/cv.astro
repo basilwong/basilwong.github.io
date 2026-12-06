@@ -9,7 +9,7 @@ import cv from '../data/cv';
 
   <section class="mb-10">
     <h2 class="text-2xl font-bold mb-6 pb-2 border-b border-gray-200">Technical Experience</h2>
-    {cv.technicalExperience.map((entry: any) => (
+    {cv.technicalExperience.map(entry => (
       <ExperienceEntry
         company={entry.company}
         role={entry.role}
@@ -23,7 +23,7 @@ import cv from '../data/cv';
 
   <section class="mb-10">
     <h2 class="text-2xl font-bold mb-6 pb-2 border-b border-gray-200">Other Experience</h2>
-    {cv.otherExperience.map((entry: any) => (
+    {cv.otherExperience.map(entry => (
       <ExperienceEntry
         company={entry.company}
         role={entry.role}
@@ -36,7 +36,7 @@ import cv from '../data/cv';
 
   <section class="mb-10">
     <h2 class="text-2xl font-bold mb-6 pb-2 border-b border-gray-200">Education</h2>
-    {cv.education.map((entry: any) => (
+    {cv.education.map(entry => (
       <div class="flex gap-4 mb-4">
         {entry.logo && (
           <div class="flex-shrink-0">
