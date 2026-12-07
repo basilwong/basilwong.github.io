@@ -1,4 +1,5 @@
 import { XMLParser } from 'fast-xml-parser';
+import cachedFeed from '../data/substack-posts.json';
 
 export interface SubstackPost {
   title: string;
@@ -7,6 +8,12 @@ export interface SubstackPost {
   excerpt: string;
 }
 
+interface CachedSubstackFeed {
+  fetchedAt: string;
+  posts: SubstackPost[];
+}
+
+const cachedSubstackFeed = cachedFeed as CachedSubstackFeed;
 const MAX_FETCH_ATTEMPTS = 3;
 const FETCH_TIMEOUT_MS = 10_000;
 const RETRYABLE_STATUSES = new Set([408, 429, 500, 502, 503, 504]);
@@ -19,7 +26,7 @@ export async function fetchSubstackPosts(feedUrl: string): Promise<SubstackPost[
 
     if (!response.ok) {
       console.warn('[substack] feed request returned a non-OK response', responseInfo);
-      return [];
+      return useCachedPosts(`HTTP ${response.status}`);
     }
 
     const parser = new XMLParser({ ignoreAttributes: false });
@@ -31,10 +38,15 @@ export async function fetchSubstackPosts(feedUrl: string): Promise<SubstackPost[
         ...responseInfo,
         topLevelKeys: parsed && typeof parsed === 'object' ? Object.keys(parsed) : [],
       });
-      return [];
+      return useCachedPosts('response did not contain rss.channel.item');
     }
 
     const posts = Array.isArray(items) ? items : [items];
+    if (posts.length === 0) {
+      console.warn('[substack] feed parsed zero posts', responseInfo);
+      return useCachedPosts('feed parsed zero posts');
+    }
+
     console.info('[substack] feed parsed', { count: posts.length, status: response.status });
 
     return posts.map((item: any) => ({
@@ -48,8 +60,17 @@ export async function fetchSubstackPosts(feedUrl: string): Promise<SubstackPost[
       feedUrl,
       error: describeError(error),
     });
-    return [];
+    return useCachedPosts('feed fetch or parse failed');
   }
+}
+
+function useCachedPosts(reason: string): SubstackPost[] {
+  console.warn('[substack] using cached feed snapshot', {
+    reason,
+    fetchedAt: cachedSubstackFeed.fetchedAt,
+    count: cachedSubstackFeed.posts.length,
+  });
+  return cachedSubstackFeed.posts;
 }
 
 async function fetchWithRetry(feedUrl: string): Promise<Response> {
