@@ -1,0 +1,71 @@
+{
+  "fetchedAt": "2026-12-07T01:59:30Z",
+  "posts": [
+    {
+      "title": "Kunlun: ML Recommendation System Scaling Laws",
+      "link": "https://basilwong.substack.com/p/kunlun-ml-recommendation-system-scaling",
+      "pubDate": "Thu, 16 Jul 2026 18:09:06 GMT",
+      "excerpt": "Comparing LLM scaling law vs Recommendation Model scaling law"
+    },
+    {
+      "title": "A Balanced Take on Qwen Cloud (Model Studio)",
+      "link": "https://basilwong.substack.com/p/a-balanced-take-on-qwen-cloud-model",
+      "pubDate": "Tue, 30 Jun 2026 22:58:05 GMT",
+      "excerpt": "Qwen Model Studio Info"
+    },
+    {
+      "title": "An Opinionated Argument for Why Modal is Great for Initial LLM Exposure",
+      "link": "https://basilwong.substack.com/p/an-opinionated-argument-for-why-modal",
+      "pubDate": "Mon, 15 Jun 2026 22:58:53 GMT",
+      "excerpt": "If you are looking to get initial exposure to the fine tuning experience, or you want to customize a smaller model for a specific task, the most tedious part is getting access to a GPU."
+    },
+    {
+      "title": "The Forward Deployed Engineer Playbook for AI Startups",
+      "link": "https://basilwong.substack.com/p/the-forward-deployed-engineer-playbook",
+      "pubDate": "Wed, 22 Apr 2026 21:11:50 GMT",
+      "excerpt": "Forward Deployed Engineer (FDE) roles have increased 10x in the past few years, fueled by the rapid advancement of AI agents."
+    },
+    {
+      "title": "Anthropic's Acquisition of Coefficient Bio: Building the Cure Before the Weapon",
+      "link": "https://basilwong.substack.com/p/anthropics-acquisition-of-coefficient",
+      "pubDate": "Tue, 07 Apr 2026 15:08:48 GMT",
+      "excerpt": "Within the next few years, AI will be capable of designing a bioweapon. We will also use it to design the cure."
+    },
+    {
+      "title": "How a Single Paper Changed the Way Billions of People Get Recommendations",
+      "link": "https://basilwong.substack.com/p/how-a-single-paper-changed-the-way",
+      "pubDate": "Thu, 19 Mar 2026 20:01:16 GMT",
+      "excerpt": "(This article is an independent analysis of a publicly available research paper and is not an official communication from any company. All information is sourced from the public documents.)"
+    },
+    {
+      "title": "Video Summary: GPU Memory — A Starter’s Guide",
+      "link": "https://basilwong.substack.com/p/video-summary-gpu-memory-a-starters",
+      "pubDate": "Wed, 18 Mar 2026 18:28:48 GMT",
+      "excerpt": "This video is a visual companion to the article “GPU Memory — A Starter’s Guide.” It walks through the core concepts of GPU memory architecture in about five and a half minutes, using animated infogra"
+    },
+    {
+      "title": "GPU Memory: A Starter's Guide",
+      "link": "https://basilwong.substack.com/p/gpu-memory-a-starters-guide",
+      "pubDate": "Tue, 17 Mar 2026 18:28:15 GMT",
+      "excerpt": "Understanding the memory systems of modern Graphics Processing Units (GPUs) is paramount for unlocking their full computational potential."
+    },
+    {
+      "title": "Claude has Crossed the \"Chasm\"",
+      "link": "https://basilwong.substack.com/p/claude-has-crossed-the-chasm",
+      "pubDate": "Wed, 18 Feb 2026 19:08:19 GMT",
+      "excerpt": "A decades old framework explains AI adoption behavior"
+    },
+    {
+      "title": "Introduction to Mosaic: Post Processing Memory Snapshot Analysis",
+      "link": "https://basilwong.substack.com/p/introduction-to-mosaic-post-processing",
+      "pubDate": "Thu, 29 Jan 2026 23:50:17 GMT",
+      "excerpt": "The official PyTorch tutorial for Mosaic(launched as open source last year) was just released."
+    },
+    {
+      "title": "Learning Transformers: A Strongly Opinionated Resource Review",
+      "link": "https://basilwong.substack.com/p/learning-transformers-a-strongly",
+      "pubDate": "Tue, 20 Jan 2026 18:02:26 GMT",
+      "excerpt": "by a senior machine learning engineer at Meta for software engineers"
+    }
+  ]
+}
