@@ -8,8 +8,8 @@ export type CVBullet = CVBulletPart | CVBulletPart[];
 
 export interface CVExperienceEntry {
   company: string;
-  role: string;
-  period: string;
+  role?: string;
+  period?: string;
   logo?: string;
   url?: string;
   location?: string;
@@ -19,6 +19,7 @@ export interface CVExperienceEntry {
 export interface CVEducationEntry {
   degree: string;
   institution: string;
+  period?: string;
   logo?: string;
 }
 
@@ -31,9 +32,19 @@ export interface CVData {
 const cv: CVData = {
   technicalExperience: [
     {
+      company: 'Citadel (GQS)',
+      role: 'Quantitative Research Engineer',
+      period: 'August 2026 – Present',
+      location: 'New York, NY',
+      logo: '/files/logos/citadel-llc.svg',
+      url: 'https://www.citadel.com/',
+      bullets: ['Frontier AI Research Focused'],
+    },
+    {
       company: 'Meta',
       role: 'Software Engineer, Machine Learning',
-      period: 'January 2022 - Present',
+      period: 'January 2022 – July 2026',
+      location: 'Seattle, WA',
       logo: '/files/logos/meta_logo.png',
       url: 'https://www.meta.com',
       bullets: [
@@ -46,11 +57,9 @@ const cv: CVData = {
         ],
         'Led training latency optimizations across 6 production models that saved over $15M in power costs in 2025',
         [
-          'Responsible for implementing and testing training optimization techniques which led to 5:1 sparse feature embedding table compression ratio and 75% ',
-          { text: 'activation memory cost reduction', href: 'https://github.com/pytorch/pytorch/commit/7b2af25f80071440538d8bf4de1804bb1f4914b5' },
-          ' for the Meta ',
-          { text: 'GEM', href: 'https://www.facebook.com/business/news/ai-innovation-in-metas-ads-ranking-driving-advertiser-performance' },
-          ' model (which increased ad conversions by up to 5% in 2024)',
+          'Designed sparse feature embedding compression (5:1 ratio) and ',
+          { text: 'activation memory optimizations (75% reduction)', href: 'https://github.com/pytorch/pytorch/commit/7b2af25f80071440538d8bf4de1804bb1f4914b5' },
+          ' to scale training for Meta’s GEM foundation model (~1T parameters, ~100TB model size).',
         ],
         [
           'Led the research effort to determine how to generate synthetic, differentially private user data. Experimenting with both ',
@@ -63,9 +72,10 @@ const cv: CVData = {
       ],
     },
     {
-      company: 'Amazon Web Services',
-      role: 'Software Development Engineer 1',
+      company: 'Amazon',
+      role: 'Software Development Engineer',
       period: 'June 2020 – November 2021',
+      location: 'Vancouver, BC',
       logo: '/files/logos/aws_logo.png',
       url: 'https://aws.amazon.com/',
       bullets: [
@@ -79,13 +89,14 @@ const cv: CVData = {
       ],
     },
     {
-      company: 'RedMane Technology',
+      company: 'RedMane Technology LLC',
       role: 'Software Engineer',
       period: 'June 2019 – June 2020',
+      location: 'Vancouver, BC',
       logo: '/files/logos/redmane_logo.png',
       url: 'https://www.redmane.com/',
       bullets: [
-        'Designed and built data pipeline application for Puerto Rico Medicaid Verification program on the Microsoft Azure Cloud Platform',
+        'Architected large-scale ETL pipelines and deployment infrastructure (Spark, Azure) for the Puerto Rico Medicaid verification program.',
         '50+ ETL Pipelines executed transformations on batch data concurrently over a distributed cluster framework lowering execution time and cost at scale',
         'Java, Apache Spark, Python, Apache Hadoop',
       ],
@@ -94,6 +105,7 @@ const cv: CVData = {
       company: 'Walus Labs',
       role: 'Quantum Computing Research Co-op',
       period: 'April 2018 – September 2018',
+      location: 'Vancouver, BC',
       logo: '/files/logos/WALUSLAB.png',
       url: 'https://waluslab.ece.ubc.ca/',
       bullets: [
@@ -182,6 +194,7 @@ const cv: CVData = {
     {
       degree: 'B.A.Sc in Engineering Physics',
       institution: 'University of British Columbia',
+      period: '2014 – 2019',
       logo: '/files/logos/ubc_logo.jpg',
     },
   ],
