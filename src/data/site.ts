@@ -3,7 +3,7 @@ export default {
   bio: 'Engineering Physics UBC',
   location: 'Vancouver',
   email: 'wong.bas@gmail.com',
-  avatar: '/images/basil.png',
+  avatar: '/images/profile-photo.jpg',
   resumeUrl: '/files/Basil Wong - Resume.pdf',
   substackFeedUrl: 'https://basilwong.substack.com/feed',
   substackUrl: 'https://substack.com/@basilwong',
